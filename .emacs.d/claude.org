@@ -36,6 +36,7 @@ npm install -g @agentclientprotocol/claude-agent-acp
 #+begin_src elisp :results none
 (define-key projectile-mode-map (kbd "C-c p c c") #'agent-shell-anthropic-start-claude-code)
 (define-key projectile-mode-map (kbd "C-c p c s") #'agent-shell-send-region)
+(define-key projectile-mode-map (kbd "C-c p c k") #'agent-shell-copy-source-block-at-point)
 #+end_src
 ** Agent shell customisations
 #+begin_src elisp :results none
