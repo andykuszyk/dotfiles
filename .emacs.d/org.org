@@ -383,6 +383,24 @@ I like to see my weekly agenda alongside a list of current "objective" tasks:
 	  (tags-todo "CATEGORY=\"goals\"-future-objective" ((org-agenda-sorting-strategy '(priority-down))))
 	  (tags-todo "CATEGORY=\"goals\"+future-objective" ((org-agenda-sorting-strategy '(priority-down))))))))
 #+end_src
+* Custom agenda view for goals
+#+begin_src elisp :results none
+(defun ak/org-cmp-closed (a b)
+  "Compare agenda entries A and B by their CLOSED timestamp (ascending)."
+  (let ((ca (org-with-point-at (get-text-property 0 'org-marker a)
+              (org-entry-get nil "CLOSED")))
+        (cb (org-with-point-at (get-text-property 0 'org-marker b)
+              (org-entry-get nil "CLOSED"))))
+    (cond ((string< ca cb) -1)
+          ((string< cb ca) 1))))
+
+(add-to-list 'org-agenda-custom-commands
+ '("c" "Goals closed in 2026"
+   tags "objective&CLOSED>=\"<2026-01-01>\"&CLOSED<\"<2027-01-01>\""
+   ((org-agenda-files '("~/repos/andykuszyk/notes/consulting/typeform/tasks/goals.org"))
+    (org-agenda-sorting-strategy '(user-defined-up))
+    (org-agenda-cmp-user-defined #'ak/org-cmp-closed))))
+#+end_src
 * Only show deadline reminders for tasks on the day they are due
 #+begin_src elisp :results none
 (setq org-deadline-warning-days 0)
