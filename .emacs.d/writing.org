@@ -64,3 +64,9 @@ monospace when ~variable-pitch-mode~ is active.
 (set-face-attribute 'markdown-table-face nil :inherit 'fixed-pitch)
 (set-face-attribute 'markdown-inline-code-face nil :inherit 'fixed-pitch)
 #+end_src
+** Aspell config
+I use =aspell= for spell-checking. It may need to be installed first.
+#+begin_src elisp :results none
+(setq ispell-program-name "aspell")
+(setq ispell-dictionary "british")
+#+end_src
