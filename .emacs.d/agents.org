@@ -6,9 +6,13 @@ This ensures that files =claude= modifies automatically update in Emacs:
 (global-auto-revert-mode)
 #+end_src
 ** Install claude code ACP support
-Support for the Agent Client Protocol needs to be installed first:
+Support for the Agent Client Protocol needs to be installed first for claude code:
 #+begin_src bash :results output verbatim :results none
 npm install -g @agentclientprotocol/claude-agent-acp
+#+end_src
+Antigravity comes bundled with ACP support, but you must run this first:
+#+begin_src bash :results output verbatim :noweb yes
+agy acp --login
 #+end_src
 ** Install agent shell
 #+begin_src elisp :results none
@@ -34,6 +38,7 @@ npm install -g @agentclientprotocol/claude-agent-acp
 #+end_src
 ** Global key bindings
 #+begin_src elisp :results none
+(define-key projectile-mode-map (kbd "C-c p c a") #'agent-shell-antigravity-start-agent)
 (define-key projectile-mode-map (kbd "C-c p c c") #'agent-shell-anthropic-start-claude-code)
 (define-key projectile-mode-map (kbd "C-c p c s") #'agent-shell-send-region)
 (define-key projectile-mode-map (kbd "C-c p c k") #'agent-shell-copy-source-block-at-point)

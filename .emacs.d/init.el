@@ -66,9 +66,9 @@
     (load-file "~/.emacs.d/lisp/gh-repo-search.el")
     (require 'gh-repo-search))
 
-;; Configure claude code support if claude is installed
-(when (executable-find "claude")
-  (org-babel-load-file (concat user-emacs-directory "claude.org")))
+;; Configure support for coding agents if claude code or antigravity are installed
+(when (or (executable-find "claude") (executable-find "agy"))
+  (org-babel-load-file (concat user-emacs-directory "agents.org")))
 
 ;; Install an xwidget markdown previewer, if it is cloned locally.
 (when (and (featurep 'xwidget-internal)
