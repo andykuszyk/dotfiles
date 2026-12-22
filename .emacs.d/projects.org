@@ -12,7 +12,7 @@ I use ~projectile~ for project management, because it has lots of nice features 
 ** Open projectile-commander when switching projects
 By default ~projectile~ will open a file finder when switching projects, but I prefer to use the projectile commander which offers more options:
 #+begin_src elisp :results none
-(setq projectile-switch-project-action #'projectile-commander)
+(setq projectile-switch-project-action #'projectile-dispatch)
 #+end_src
 ** Create and open PRs using ~gh~ CLI and projectile
 I often want to create or view PRs for the current Git branch I have open. These functions make doing so easy using the GitHub CLI:
