@@ -503,3 +503,37 @@ Commented out for now, because it wasn't quite the behaviour I was looking for.
   (clone-indirect-buffer (org-get-heading t t t t) t)
   (org-narrow-to-subtree))
 #+end_src
+* Function to archive old agenda files
+#+begin_src elisp :results none
+(defvar ak/gac-inhibit nil
+  "When non-nil, `gac-after-save-func' does nothing in any buffer.")
+
+(defun ak/gac-after-save-func (fn &rest args)
+   (unless ak/gac-inhibit (apply fn args)))
+
+(advice-add
+ 'gac-after-save-func
+ :around
+ #'ak/gac-after-save-func)
+
+(defun ak/org-archive-done ()
+  "Archive DONE entries in the current buffer that were scheduled more than 3 months ago."
+  (interactive)
+  (let ((ak/gac-inhibit t)
+	(cutoff (time-convert
+                 (encode-time
+                  (decoded-time-add (decode-time (current-time))
+                                    (make-decoded-time :month -3)))
+                 'integer)))
+    (org-map-entries
+     (lambda ()
+       (let ((scheduled (org-entry-get (point) "SCHEDULED")))
+         (when (and scheduled
+		    (<
+		     (time-convert (org-time-string-to-time scheduled) 'integer)
+		     cutoff))
+           (org-archive-subtree)
+           ;; re-visit the position, since archiving removed the entry
+           (setq org-map-continue-from (point)))))
+     "/DONE" 'file)))
+#+end_src
